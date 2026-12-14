@@ -287,19 +287,16 @@ $(B)/tl-samples.dmg: tests/tl/exit3.c tl/tests/hello.c tl/tests/fnd.m tl/tests/s
 # then hdiutil's create -srcfolder for the older Macs where diskutil image does not exist. Both failing says so and
 # exits 1: an image that is not there cannot be bundled, and a blank one is not silently left in its place.
 	@made=0; \
-	major=$$(sw_vers -productVersion 2>/dev/null | cut -d. -f1); \
-	for maker in hdiutil diskutil; do \
+	for maker in diskutil hdiutil; do \
 	  	for try in 1 2 3 4 5; do \
-	    	sudo hdiutil detach "/Volumes/Henge Samples" -force >/dev/null 2>&1; \
     rm -f "$@"; \
     if [ "$$maker" = diskutil ]; then \
-      sudo diskutil image create from --volumeName "Henge Samples" --format UDZO "$(B)/tl-samples" "$@"; \
+      diskutil image create from --volumeName "Henge Samples" --format UDZO "$(B)/tl-samples" "$@"; \
     else \
-      sudo hdiutil create -srcfolder "$(B)/tl-samples" -volname "Henge Samples" -format UDZO "$@"; \
+      hdiutil create -srcfolder "$(B)/tl-samples" -volname "Henge Samples" -format UDZO "$@"; \
     fi; \
-    sudo chown "$$(id -u):$$(id -g)" "$@" 2>/dev/null || true; \
 	    if [ -s "$@" ]; then made=1; break; fi; \
-	    echo "error: $$maker could not make $(B)/tl-samples.dmg (try $$try of 3)" >&2; sleep 3; \
+	    echo "error: $$maker could not make $(B)/tl-samples.dmg (try $$try of 5)" >&2; sleep 3; \
 	  done; \
 	  if [ "$$made" = 1 ]; then break; fi; \
 	done; \
