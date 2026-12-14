@@ -7,16 +7,15 @@ enum Device {
     static let isPad = UIDevice.current.userInterfaceIdiom == .pad
     static let name = isPad ? "iPad" : "iPhone"
 
-    /// A Mac's screen that fills this device on its side: 1920 wide, as tall as the shape asks. iPads and
-    /// squarer phones (iPhone Duo, about 1.46:1) would get bars above and below at 16:9. Phones wider
-    /// than 16:9 come out at 1920×1080, as before.
+    /// Fit the device in landscape at 1920 pixels across. Keep the existing iPad height range.
     static var fittingScreen: (width: Int, height: Int) {
         let size = UIScreen.main.bounds.size
         let shape = max(size.width, size.height) / max(min(size.width, size.height), 1)
-        return (1920, min(max(Int((1920 / shape / 8).rounded()) * 8, 1080), 1440))
+        let height = Int((1920 / shape / 8).rounded()) * 8
+        return (1920, min(isPad ? max(height, 1080) : height, 1440))
     }
 
-    /// Preserve the iPad's shape while reducing the virtual GPU's pixel work.
+    /// Preserve the device's shape while reducing the virtual GPU's pixel work.
     static var performanceScreen: (width: Int, height: Int) {
         let fit = fittingScreen
         return (1600, Int((Double(fit.height) * 5 / 6 / 8).rounded()) * 8)

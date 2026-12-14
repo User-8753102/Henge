@@ -312,7 +312,7 @@ struct MacSettingsView: View {
     /// and when the change takes effect. Hoisted for the same reason as identitySummary: as one
     /// expression with a ternary inside its interpolation it outran Swift 6's type checker at MacSettingsView.swift:131.
     private var screenSummary: String {
-        return "\(mac.screen.width) × \(mac.screen.height). Retina is sharper and slower. Performance draws about 30% fewer pixels. Applies the next time this Mac starts."
+        return "\(mac.screen.width) × \(mac.screen.height). Retina is sharper and slower. Performance draws fewer pixels. Applies the next time this Mac starts."
     }
 
     /// The identity picker's tag for the device Henge runs on, where the "Report this iPad" toggle

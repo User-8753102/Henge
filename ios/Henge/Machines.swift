@@ -47,7 +47,13 @@ struct VirtualMac: Identifiable, Codable, Hashable {
     var isRetina: Bool { retinaWide == true || (retina ?? false) }
     var screen: (width: Int, height: Int) {
         if retinaWide == true { return Device.retinaWidescreen }
-        return isRetina ? Device.retinaScreen : (screenWidth ?? 1920, screenHeight ?? 1080)
+        if isRetina { return Device.retinaScreen }
+        // Older iPhone Performance presets rounded the 16:9 minimum height to 904.
+        // The explicit widescreen Performance preset is 1600 × 900.
+        if !Device.isPad, screenWidth == Device.performanceWidescreen.width, screenHeight == 904 {
+            return Device.performanceScreen
+        }
+        return (screenWidth ?? 1920, screenHeight ?? 1080)
     }
     /// What macOS is told the screen measures. (0, 0) leaves it to the resolution: no Retina mode.
     var displayMM: (width: Int, height: Int) {
